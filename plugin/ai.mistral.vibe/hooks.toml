@@ -1,0 +1,39 @@
+# claude-mem capture for Mistral Vibe. Each hook pipes Vibe's payload through
+# vibe-hook.cjs, which translates it to claude-mem's Claude Code hook format.
+
+[[hooks]]
+name = "context"
+type = "session_start"
+command = 'node "$PLUGIN_ROOT/vibe-hook.cjs" session_start'
+timeout = 60.0
+description = "Start the claude-mem worker and inject memory context"
+
+[[hooks]]
+name = "session-init"
+type = "pre_agent"
+match = "main"
+command = 'node "$PLUGIN_ROOT/vibe-hook.cjs" pre_agent'
+timeout = 15.0
+description = "Record the user prompt in claude-mem"
+
+[[hooks]]
+name = "observation"
+type = "post_tool"
+command = 'node "$PLUGIN_ROOT/vibe-hook.cjs" post_tool'
+timeout = 30.0
+description = "Send each tool call to claude-mem as an observation"
+
+[[hooks]]
+name = "summarize"
+type = "post_agent"
+match = "main"
+command = 'node "$PLUGIN_ROOT/vibe-hook.cjs" post_agent'
+timeout = 60.0
+description = "Queue a claude-mem summary after each main-agent turn"
+
+[[hooks]]
+name = "session-end"
+type = "session_end"
+command = 'node "$PLUGIN_ROOT/vibe-hook.cjs" session_end'
+timeout = 30.0
+description = "Close the claude-mem session"

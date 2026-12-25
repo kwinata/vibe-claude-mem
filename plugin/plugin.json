@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "claude-mem",
+  "version": "1.0.0",
+  "description": "Bridges Mistral Vibe to the local claude-mem install: memory search MCP tools plus capture hooks (shared memory with Claude Code).",
+  "extensions": {
+    "ai.mistral.vibe": {
+      "schemaVersion": 1,
+      "displayName": "claude-mem",
+      "toolNamespace": "claudeMem"
+    }
+  }
+}
